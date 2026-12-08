@@ -1,11 +1,23 @@
 const express = require('express');
 const cors = require('cors');
+const dns = require('dns');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 const webpush = require('web-push');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 require('dotenv').config({ path: path.join(__dirname, '.env.example') });
+
+if (typeof dns.setDefaultResultOrder === 'function') {
+  dns.setDefaultResultOrder('ipv4first');
+}
+
+const telegramHttpsAgent = new https.Agent({
+  family: 4,
+  keepAlive: true,
+  timeout: 15000
+});
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -58,33 +70,73 @@ app.use(cors({
 
 app.use(express.json());
 
-// Helper: Kirim Pesan ke Telegram
+// Helper: Kirim Pesan ke Telegram (Paksa IPv4 agar tidak kena timeout IPv6 di VM)
+function postTelegramIPv4(token, payloadStr) {
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        hostname: 'api.telegram.org',
+        port: 443,
+        path: `/bot${token}/sendMessage`,
+        method: 'POST',
+        family: 4,
+        agent: telegramHttpsAgent,
+        timeout: 15000,
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payloadStr)
+        }
+      },
+      (res) => {
+        let raw = '';
+        res.on('data', (chunk) => { raw += chunk; });
+        res.on('end', () => {
+          try {
+            resolve(JSON.parse(raw));
+          } catch (e) {
+            reject(new Error(`Invalid JSON from Telegram (HTTP ${res.statusCode})`));
+          }
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy(new Error('Telegram IPv4 request timeout (15s)'));
+    });
+    req.on('error', reject);
+    req.write(payloadStr);
+    req.end();
+  });
+}
+
 async function sendTelegramAlert(text) {
   const token = TELEGRAM_BOT_TOKEN;
   const chatId = TELEGRAM_CHAT_ID;
 
   if (!token || !chatId) {
     console.warn('[Telegram] Token atau Chat ID belum diset.');
-    return;
+    return false;
   }
 
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: text,
-        parse_mode: 'HTML'
-      })
-    });
-    const result = await res.json();
-    if (!result.ok) {
-      console.error('[Telegram Error]', result);
+  const payloadStr = JSON.stringify({
+    chat_id: chatId,
+    text: text,
+    parse_mode: 'HTML'
+  });
+
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const result = await postTelegramIPv4(token, payloadStr);
+      if (!result.ok) {
+        console.error('[Telegram Error]', result);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      console.error(`[Telegram Request Error attempt ${attempt}]`, err.message);
+      if (attempt === 2) return false;
     }
-  } catch (err) {
-    console.error('[Telegram Request Error]', err.message);
   }
+  return false;
 }
 
 // Status Healthcheck
@@ -179,7 +231,8 @@ app.post('/api/feedback', async (req, res) => {
     lines.push(`Waktu: <b>${escapeHtml(formattedTime)} WIB</b>`);
     lines.push('━━━━━━━━━━━━━━━━━━');
 
-    await sendTelegramAlert(lines.join('\n'));
+    // Kirim ke Telegram via IPv4 tanpa menahan respons UI pengguna
+    sendTelegramAlert(lines.join('\n'));
     res.json({ ok: true, status: 'sent' });
   } catch (error) {
     console.error('Error in /api/feedback:', error);
@@ -198,7 +251,7 @@ async function sendPushToAll(title, body, url) {
     title: title || 'Ada Cerita Baru untukmu! ✨',
     body: body || 'Buka website untuk melihat kenangan atau catatan baru.',
     url: url || 'https://onlyforjessica.my.id',
-    icon: 'assets/gallery/Pic1.jpeg'
+    icon: 'assets/icons/icon-192.png'
   });
 
   let successCount = 0;

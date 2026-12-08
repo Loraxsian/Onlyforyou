@@ -18,10 +18,13 @@ self.addEventListener('push', (event) => {
   }
 
   const title = data.title || 'Ada Cerita Baru untukmu! ✨';
+  const rawIcon = data.icon && data.icon !== 'assets/gallery/Pic1.jpeg'
+    ? data.icon
+    : 'assets/icons/icon-192.png';
   const options = {
     body: data.body || 'Buka website untuk melihat kenangan baru yang ditambahkan.',
-    icon: data.icon || 'assets/gallery/Pic1.jpeg',
-    badge: data.icon || 'assets/gallery/Pic1.jpeg',
+    icon: rawIcon,
+    badge: rawIcon,
     vibrate: [200, 100, 200],
     data: {
       url: data.url || 'https://onlyforjessica.my.id'

@@ -2,13 +2,16 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1a2e26">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070f16">
   <title>Malam Natal Jessica — Kenangan Hangat</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=christmas-20261120-v12">
+  <link rel="stylesheet" href="style.css?v=christmas-20261208-v19">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -19,124 +22,6 @@
     <div class="flower-transition-pieces" id="flower-transition-pieces"></div>
     <div class="flower-transition-trails" id="flower-transition-trails"></div>
     <div class="flower-transition-seed" id="flower-transition-seed" aria-hidden="true"></div>
-    <svg class="flower-transition-art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="garden-bg">
-          <stop offset="0" stop-color="#fff5f0"/>
-          <stop offset="1" stop-color="#eed1d4"/>
-        </radialGradient>
-        <radialGradient id="garden-heart-shade" cx="40%" cy="32%" r="72%">
-          <stop offset="0" stop-color="#b89061"/>
-          <stop offset=".58" stop-color="#624a40"/>
-          <stop offset="1" stop-color="#3b302d"/>
-        </radialGradient>
-        <filter id="petal-relief" x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="soft-edge"/>
-          <feSpecularLighting in="soft-edge" surfaceScale="2.4" specularConstant=".4" specularExponent="18" lighting-color="#fff4e6" result="petal-shine">
-            <feDistantLight azimuth="225" elevation="58"/>
-          </feSpecularLighting>
-          <feComposite in="petal-shine" in2="SourceAlpha" operator="in" result="shine-mask"/>
-          <feBlend in="SourceGraphic" in2="shine-mask" mode="screen"/>
-        </filter>
-        <filter id="flower-texture" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="17" result="grain"/>
-          <feColorMatrix in="grain" type="saturate" values="0" result="soft-grain"/>
-          <feComponentTransfer in="soft-grain" result="faint-grain">
-            <feFuncA type="table" tableValues="0 .1"/>
-          </feComponentTransfer>
-          <feBlend in="SourceGraphic" in2="faint-grain" mode="soft-light"/>
-        </filter>
-        <symbol id="garden-blossom" viewBox="0 0 200 200">
-          <g class="garden-petals" filter="url(#petal-relief)">
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(30 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(60 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(90 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(120 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(150 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(180 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(210 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(240 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(270 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(300 100 100)"/>
-            <path d="M100 107 C80 91 62 69 62 49 C62 26 80 9 100 6 C120 9 138 26 138 49 C138 69 120 91 100 107Z" transform="rotate(330 100 100)"/>
-          </g>
-          <g class="garden-inner-petals">
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(45 100 100)"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(90 100 100)"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(135 100 100)"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(180 100 100)"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(225 100 100)"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(270 100 100)"/>
-            <path d="M100 105 C83 90 72 74 73 57 C73 40 84 29 100 24 C116 29 127 40 127 57 C128 74 117 90 100 105Z" transform="rotate(315 100 100)"/>
-          </g>
-          <g class="garden-veins">
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(45 100 100)"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(90 100 100)"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(135 100 100)"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(180 100 100)"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(225 100 100)"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(270 100 100)"/>
-            <path d="M100 91 C94 75 93 58 100 37 M100 91 C106 73 108 56 100 37" transform="rotate(315 100 100)"/>
-          </g>
-          <circle class="garden-center" cx="100" cy="100" r="20"/>
-          <circle class="garden-center-core" cx="100" cy="100" r="11"/>
-          <g class="garden-stamens">
-            <circle cx="100" cy="84" r="2"/><circle cx="111" cy="89" r="2.4"/>
-            <circle cx="116" cy="100" r="1.9"/><circle cx="111" cy="111" r="2.2"/>
-            <circle cx="100" cy="116" r="2.5"/><circle cx="89" cy="111" r="2"/>
-            <circle cx="84" cy="100" r="2.4"/><circle cx="89" cy="89" r="1.8"/>
-            <circle cx="100" cy="100" r="2.8"/>
-          </g>
-        </symbol>
-      </defs>
-      <rect width="1000" height="1000" fill="url(#garden-bg)"/>
-      <g class="garden-blooms garden-blooms-back" filter="url(#flower-texture)">
-        <use href="#garden-blossom" x="-60" y="-65" width="250" height="250" style="color:#d84e63"/>
-        <use href="#garden-blossom" x="140" y="-105" width="270" height="270" style="color:#e8a94f"/>
-        <use href="#garden-blossom" x="385" y="-95" width="245" height="245" style="color:#efb5bd"/>
-        <use href="#garden-blossom" x="640" y="-95" width="270" height="270" style="color:#4e9d7d"/>
-        <use href="#garden-blossom" x="850" y="-30" width="245" height="245" style="color:#8b63b2"/>
-        <use href="#garden-blossom" x="-105" y="185" width="270" height="270" style="color:#e28a50"/>
-        <use href="#garden-blossom" x="135" y="165" width="265" height="265" style="color:#fffaf0"/>
-        <use href="#garden-blossom" x="385" y="155" width="270" height="270" style="color:#d9475b"/>
-        <use href="#garden-blossom" x="640" y="160" width="265" height="265" style="color:#70b9b0"/>
-        <use href="#garden-blossom" x="865" y="205" width="260" height="260" style="color:#4e8db8"/>
-        <use href="#garden-blossom" x="-55" y="425" width="250" height="250" style="color:#548f70"/>
-        <use href="#garden-blossom" x="175" y="405" width="265" height="265" style="color:#8d70b6"/>
-        <use href="#garden-blossom" x="410" y="420" width="250" height="250" style="color:#e58a4e"/>
-        <use href="#garden-blossom" x="650" y="400" width="275" height="275" style="color:#efb7c2"/>
-        <use href="#garden-blossom" x="865" y="440" width="255" height="255" style="color:#d94b62"/>
-        <use href="#garden-blossom" x="-110" y="675" width="280" height="280" style="color:#70b9b0"/>
-        <use href="#garden-blossom" x="130" y="650" width="270" height="270" style="color:#fffaf0"/>
-        <use href="#garden-blossom" x="390" y="665" width="265" height="265" style="color:#508e70"/>
-        <use href="#garden-blossom" x="645" y="660" width="280" height="280" style="color:#8b66b2"/>
-        <use href="#garden-blossom" x="865" y="690" width="270" height="270" style="color:#e58a4e"/>
-        <use href="#garden-blossom" x="-55" y="880" width="260" height="260" style="color:#e34d63"/>
-        <use href="#garden-blossom" x="185" y="875" width="260" height="260" style="color:#518f72"/>
-        <use href="#garden-blossom" x="435" y="875" width="265" height="265" style="color:#e9b052"/>
-        <use href="#garden-blossom" x="690" y="865" width="275" height="275" style="color:#70b9b0"/>
-        <use href="#garden-blossom" x="900" y="875" width="255" height="255" style="color:#fffaf0"/>
-      </g>
-      <g class="garden-blooms garden-blooms-front" filter="url(#flower-texture)">
-        <use href="#garden-blossom" x="30" y="55" width="160" height="160" style="color:#edb5bd"/>
-        <use href="#garden-blossom" x="330" y="60" width="150" height="150" style="color:#508f72"/>
-        <use href="#garden-blossom" x="750" y="50" width="175" height="175" style="color:#e04b60"/>
-        <use href="#garden-blossom" x="55" y="330" width="170" height="170" style="color:#4e91bc"/>
-        <use href="#garden-blossom" x="300" y="310" width="175" height="175" style="color:#e68e4e"/>
-        <use href="#garden-blossom" x="535" y="320" width="165" height="165" style="color:#fffaf0"/>
-        <use href="#garden-blossom" x="800" y="325" width="165" height="165" style="color:#8f6bb7"/>
-        <use href="#garden-blossom" x="45" y="580" width="165" height="165" style="color:#fffaf0"/>
-        <use href="#garden-blossom" x="300" y="555" width="170" height="170" style="color:#d8495e"/>
-        <use href="#garden-blossom" x="545" y="570" width="175" height="175" style="color:#4e9b7c"/>
-        <use href="#garden-blossom" x="800" y="565" width="170" height="170" style="color:#e9af50"/>
-        <use href="#garden-blossom" x="285" y="815" width="165" height="165" style="color:#8d6bb5"/>
-        <use href="#garden-blossom" x="555" y="810" width="170" height="170" style="color:#eab5bc"/>
-        <use href="#garden-blossom" x="800" y="815" width="180" height="180" style="color:#4d8eb7"/>
-      </g>
-    </svg>
   </div>
 
   <div class="cake-burn-transition" id="cake-burn-transition" hidden aria-hidden="true"></div>
@@ -1083,7 +968,7 @@
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto kenangan">
     <div class="lightbox-topbar">
-      <span class="lightbox-counter" id="lightbox-counter">01 / 23</span>
+      <span class="lightbox-counter" id="lightbox-counter">01 / 25</span>
       <div class="lightbox-actions">
         <button class="lightbox-like" id="lightbox-like" type="button" aria-label="Sukai foto ini" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -1104,7 +989,7 @@
     <button class="lightbox-nav lightbox-nav--next" id="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
   </div>
 
-  <script src="data.js?v=christmas-20261120-v12"></script>
-  <script src="script.js?v=christmas-20261120-v12"></script>
+  <script src="data.js?v=christmas-20261208-v19"></script>
+  <script src="script.js?v=christmas-20261208-v19"></script>
 </body>
 </html>

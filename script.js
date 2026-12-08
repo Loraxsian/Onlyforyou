@@ -479,13 +479,24 @@
     }
   }
 
+  function isFullscreenOverlayOpen() {
+    const asciiOverlay = document.getElementById('ascii-showcase-modal');
+    const surpriseOverlay = document.getElementById('christmas-surprise-modal');
+    const lightboxOverlay = document.getElementById('lightbox');
+    return Boolean(
+      (asciiOverlay && !asciiOverlay.hidden) ||
+      (surpriseOverlay && !surpriseOverlay.hidden) ||
+      (lightboxOverlay && !lightboxOverlay.hidden)
+    );
+  }
+
   function startPetalRain() {
     if (reducedMotion) return;
     const petalRain = document.getElementById('hero-petal-rain');
     let crystalCounter = 1;
     // Generates continuous, organic snowfall with varied crystal dendrites & soft snow puffs
     window.setInterval(() => {
-      if (activeScene !== 'hero' || petalRain.childElementCount >= 22 || Math.random() > 0.84) return;
+      if (document.hidden || isFullscreenOverlayOpen() || activeScene !== 'hero' || petalRain.childElementCount >= 22 || Math.random() > 0.84) return;
       const snowflake = document.createElement('span');
       const duration = 7000 + Math.random() * 5800;
       const isCrystal = Math.random() > 0.42;
@@ -1352,6 +1363,7 @@
     try {
       const res = await fetch(`${DATA.api.endpoint}/api/feedback`, {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...payload,
@@ -1525,29 +1537,30 @@
           if (voucherConfirmBtn) {
             voucherConfirmBtn.textContent = `Konfirmasi Pilihan: ${voucher.title}`;
             voucherConfirmBtn.hidden = false;
+            voucherConfirmBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
         voucherListEl.appendChild(btn);
       });
 
       if (voucherConfirmBtn) {
-        voucherConfirmBtn.addEventListener('click', async () => {
+        voucherConfirmBtn.addEventListener('click', () => {
           if (!pendingVoucher || voucherClaimed) return;
+          const chosen = pendingVoucher;
           voucherClaimed = true;
           voucherConfirmBtn.disabled = true;
-          voucherConfirmBtn.textContent = 'Mengirim pilihanmu…';
-          applyVoucherLockState(pendingVoucher.id);
-          playChime('gift');
-          await sendFeedbackToTelegram({
-            type: 'gift_claim',
-            choice: pendingVoucher.title,
-            message: pendingVoucher.desc
-          });
           voucherConfirmBtn.hidden = true;
+          applyVoucherLockState(chosen.id);
+          playChime('gift');
           if (voucherStatusEl) {
-            voucherStatusEl.textContent = `Voucher "${pendingVoucher.title}" sudah diklaim & diteruskan ke Andrian ✓`;
+            voucherStatusEl.textContent = `Voucher "${chosen.title}" sudah diklaim & diteruskan ke Andrian ✓`;
             voucherStatusEl.hidden = false;
           }
+          sendFeedbackToTelegram({
+            type: 'gift_claim',
+            choice: chosen.title,
+            message: chosen.desc
+          });
         });
       }
     }
@@ -1847,6 +1860,7 @@
     asciiFrame.title = title;
     asciiFrame.src = url;
     asciiModal.hidden = false;
+    document.body.classList.add('is-ascii-modal-open');
     playChime('sparkle');
     if (asciiCloseBtn) asciiCloseBtn.focus({ preventScroll: true });
   }
@@ -1854,6 +1868,7 @@
   function closeAsciiShowcase() {
     if (!asciiModal || asciiModal.hidden) return;
     asciiModal.hidden = true;
+    document.body.classList.remove('is-ascii-modal-open');
     if (asciiFrame) asciiFrame.src = 'about:blank';
     if (asciiReturnFocusEl) {
       asciiReturnFocusEl.focus({ preventScroll: true });
@@ -1863,7 +1878,7 @@
 
   if (openAsciiTreeBtn) {
     openAsciiTreeBtn.addEventListener('click', () => {
-      openAsciiShowcase('ascii_christmas_starlight.html', 'Pohon Natal 3D ASCII', openAsciiTreeBtn);
+      openAsciiShowcase('ascii_christmas_starlight.html?v=christmas-20261208-v16', 'Pohon Natal 3D ASCII', openAsciiTreeBtn);
     });
   }
   if (openBouquetLetterBtn) {
@@ -1886,7 +1901,12 @@
   });
 
   updateCountdown();
-  window.setInterval(updateCountdown, 1000);
+  window.setInterval(() => {
+    if (!document.hidden) updateCountdown();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateCountdown();
+  });
   renderPin();
   initWebPush();
 })();

@@ -171,6 +171,7 @@ if (window.self !== window.top) {
   let snow=[],sky=[],ground=[],floating=[];
   let gradient=null,velvetGlow=null,rotation=0,sinR=0,cosR=1;
   let tick=0,previous=0,lastRender=0,playing=true,mouseX=0,mouseY=0,renderNumber=0,lastStage=-1;
+  const glowSpriteCache=new Map();
 
   function radius(y){
     const u=clamp(y/SETTINGS.height);
@@ -371,6 +372,7 @@ if (window.self !== window.top) {
     g.setTransform(dpr,0,0,dpr,0,0);
     font=W<460?7.7:W<800?8.4:Math.min(11.9,Math.max(9.2,W/116));
     CW=font*.605;CH=font*1.04;
+    glowSpriteCache.clear();
     ncols=Math.ceil(W/CW);nrows=Math.ceil(H/CH);
     scale=Math.min((H*(W<700?.71:.635))/SETTINGS.height, W*.163);
     // On a desktop leave room for a title below the gifts; on phones, use
@@ -891,6 +893,31 @@ if (window.self !== window.top) {
     }
   }
 
+  function getGlowSprite(ch,c,v){
+    const key=`${ch}|${c}|${v}`;
+    let sp=glowSpriteCache.get(key);
+    if(sp)return sp;
+    const blur=font*(v===4?3.2:v*1.4);
+    const halfPx=Math.ceil(font*dpr+blur*2.2+2);
+    const sizePx=halfPx*2;
+    const halfCss=halfPx/dpr;
+    const sizeCss=sizePx/dpr;
+    const tile=document.createElement('canvas');
+    tile.width=sizePx;tile.height=sizePx;
+    const tg=tile.getContext('2d');
+    tg.setTransform(dpr,0,0,dpr,0,0);
+    tg.font=`${font}px Consolas, 'Courier New', monospace`;
+    tg.textAlign='center';tg.textBaseline='middle';
+    tg.fillStyle=COLORS[c];
+    tg.shadowColor=c>=9&&c<=11?'#f65c78':c>=16&&c<=17?'#a6edff':
+      c>=12&&c<=15?'#ffe5a2':'#e5fff7';
+    tg.shadowBlur=blur;
+    tg.fillText(ch,halfCss,halfCss);
+    sp={tile,halfCss,sizeCss};
+    glowSpriteCache.set(key,sp);
+    return sp;
+  }
+
   function drawGlyphs(){
     g.font=`${font}px Consolas, 'Courier New', monospace`;
     g.textAlign='center';g.textBaseline='middle';
@@ -901,17 +928,14 @@ if (window.self !== window.top) {
       if(c!==old){g.fillStyle=COLORS[c];old=c;}
       g.fillText(gridChars[i],i%ncols*CW,Math.floor(i/ncols)*CH);
     }
-    g.save();
     for(let i=0;i<gridChars.length;i++){
-      if(!gridGlow[i])continue;
-      const c=gridColors[i],v=gridGlow[i];
-      g.fillStyle=COLORS[c];
-      g.shadowColor=c>=9&&c<=11?'#f65c78':c>=16&&c<=17?'#a6edff':
-        c>=12&&c<=15?'#ffe5a2':'#e5fff7';
-      g.shadowBlur=font*(v===4?3.2:v*1.4);
-      g.fillText(gridChars[i],i%ncols*CW,Math.floor(i/ncols)*CH);
+      const v=gridGlow[i];
+      if(!v)continue;
+      const ch=gridChars[i];
+      if(!ch)continue;
+      const sp=getGlowSprite(ch,gridColors[i],v);
+      g.drawImage(sp.tile,i%ncols*CW-sp.halfCss,Math.floor(i/ncols)*CH-sp.halfCss,sp.sizeCss,sp.sizeCss);
     }
-    g.restore();
   }
   function updateUI(t){
     const b=SETTINGS.beats;
@@ -934,6 +958,7 @@ if (window.self !== window.top) {
   function render(t){paintAmbient(t);paint3D(t);drawGlyphs();updateUI(t);renderNumber++;}
   function frame(now){
     requestAnimationFrame(frame);
+    if(document.hidden){previous=now;return;}
     if(!previous)previous=now;
     const dt=Math.min(.12,(now-previous)/1000);
     previous=now;
